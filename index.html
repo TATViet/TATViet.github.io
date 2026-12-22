@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Academic Portfolio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 950px;
+            margin: 60px auto;
+            padding: 20px;
+            background: #f5f7fa;
+            color: #1e293b;
+        }
+
+        h1 {
+            color: #17365d;
+        }
+
+        h2 {
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .pending {
+            color: #64748b;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Your Full Name</h1>
+
+    <p>Vietnamese-German University (VGU)</p>
+
+    <p><strong>Course:</strong> Your Course Name</p>
+
+    <h2>About Me</h2>
+
+    <p>
+        Welcome to my academic portfolio.
+        This website presents my individual assignments
+        and group project throughout the course.
+    </p>
+
+    <h2>Course Assignments</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Assignment</th>
+                    <th>Results</th>
+                    <th>PDF Report</th>
+                    <th>Code</th>
+                    <th>Video</th>
+                </tr>
+            </thead>
+
+            <tbody id="assignments"></tbody>
+        </table>
+    </div>
+
+    <script>
+        const assignments = [
+            {
+                name: "I1",
+                results: "",
+                pdf: "",
+                code: "",
+                video: ""
+            },
+            {
+                name: "I2",
+                results: "",
+                pdf: "",
+                code: "",
+                video: ""
+            },
+            {
+                name: "I3",
+                results: "",
+                pdf: "",
+                code: "",
+                video: ""
+            },
+            {
+                name: "I4",
+                results: "",
+                pdf: "",
+                code: "",
+                video: ""
+            },
+            {
+                name: "Group Project",
+                results: "",
+                pdf: "",
+                code: "",
+                video: ""
+            }
+        ];
+
+        function createLink(url, label) {
+            return url
+                ? `<a href="${url}" target="_blank"
+                    rel="noopener">${label}</a>`
+                : '<span class="pending">Pending</span>';
+        }
+
+        const table = document.getElementById("assignments");
+
+        assignments.forEach(item => {
+            table.innerHTML += `
+                <tr>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${createLink(item.results, "Results")}</td>
+                    <td>${createLink(item.pdf, "PDF")}</td>
+                    <td>${createLink(item.code, "GitHub")}</td>
+                    <td>${createLink(item.video, "YouTube")}</td>
+                </tr>
+            `;
+        });
+    </script>
+
+</body>
+</html>
