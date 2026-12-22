@@ -1,159 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>Academic Portfolio</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            max-width: 950px;
-            margin: 60px auto;
-            padding: 20px;
-            background: #f5f7fa;
-            color: #1e293b;
-        }
-
-        h1 {
-            color: #17365d;
-        }
-
-        h2 {
-            margin-top: 40px;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-        }
-
-        th, td {
-            padding: 16px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-
-        th {
-            background: #17365d;
-            color: white;
-        }
-
-        a {
-            color: #2563eb;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        .pending {
-            color: #64748b;
-        }
-
-        .table-container {
-            overflow-x: auto;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Trần Anh Trác Việt — coursework and group research portfolio for Computer Vision & Perceptive AI at VGU.">
+<title>Trần Anh Trác Việt | Computer Vision &amp; Perceptive AI</title>
+<style>
+:root{
+  color-scheme:light;
+  --paper:#f5f2eb;--white:#fffdfa;--ink:#25251f;--muted:#68665f;
+  --accent:#782e43;--accent-dark:#5c2031;--tint:#f2e5e8;
+  --rule:#ded9ce;--green:#34634c;--soft-green:#e7efe7;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+h1,h2,h3,p,dl,dd{margin:0}
+.skip{position:absolute;top:-100px;left:12px;padding:10px;background:var(--white);z-index:10}
+.skip:focus{top:12px}
+.site-header{background:var(--accent-dark);color:white}
+.header-inner{max-width:1320px;margin:auto;padding:15px 42px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.header-university{font-size:13px;font-weight:650;letter-spacing:.025em}
+.header-period{font-size:12px;color:#e9cbd2}
+.shell{max-width:1320px;margin:auto;padding:48px 42px 52px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:52px}
+.sidebar{align-self:start;position:sticky;top:30px;padding:0 25px 0 0;border-right:1px solid var(--rule)}
+.monogram{background:var(--accent);color:#fff;display:grid;place-items:center;width:70px;height:70px;font:32px/1 var(--serif);border-radius:50%;margin-bottom:20px}
+.sidebar h1{font:700 29px/1.18 var(--serif);letter-spacing:-.035em}
+.identity{margin-top:17px}
+.identity dt{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.identity dd{font-size:14px;font-weight:650;margin-bottom:13px;line-height:1.35}
+.nav{display:flex;flex-direction:column;margin-top:28px;border-top:1px solid var(--rule);padding-top:15px}
+.nav a{color:var(--ink);padding:9px 0;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.nav a:hover{color:var(--accent)}
+.nav a span:last-child{color:var(--accent)}
+.sidebar-note{font-size:12px;color:var(--muted);border-top:1px solid var(--rule);padding-top:17px;margin-top:19px}
+main{min-width:0}
+section{scroll-margin-top:24px}
+.hero{padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:.15em;font-weight:750;color:var(--accent);margin-bottom:11px}
+.hero h2{font:400 clamp(2.2rem,4.5vw,4rem)/1.07 var(--serif);letter-spacing:-.045em;max-width:850px}
+.hero .intro{max-width:740px;margin-top:17px;color:var(--muted);font-size:15px}
+.weights{display:flex;gap:24px;margin-top:24px;flex-wrap:wrap}
+.weight-item{display:flex;align-items:baseline;gap:9px}
+.weight-item strong{font:700 24px/1 var(--serif);color:var(--accent)}
+.weight-item span{font-size:12px;color:var(--muted)}
+.weight-item+.weight-item{border-left:1px solid var(--rule);padding-left:24px}
+.section{margin-top:38px}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:15px}
+.section-heading h2{font:700 26px/1.2 var(--serif);letter-spacing:-.025em}
+.section-heading .meta{font-size:12px;color:var(--muted)}
+.assignment-list{border-top:2px solid var(--accent);background:var(--white)}
+.assignment{display:grid;grid-template-columns:54px minmax(0,1fr) 130px;column-gap:16px;row-gap:12px;padding:20px 19px;border-bottom:1px solid var(--rule)}
+.assignment-code{color:var(--accent);font:700 23px/1.2 var(--serif)}
+.assignment-title h3{font-weight:650;font-size:17px;line-height:1.35}
+.assignment-title .weight{font-size:12px;color:var(--muted);margin-top:3px}
+.deadline{text-align:right;line-height:1.4}
+.deadline time{font-size:13px;font-weight:650;display:block}
+.deadline .clock{font-size:11px;color:var(--muted)}
+.resources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;grid-column:2 / -1}
+.resource{min-width:0;display:block;border:1px solid var(--rule);border-radius:5px;padding:7px 9px;background:#faf8f4;line-height:1.35}
+.resource .label{display:block;font-size:11px;font-weight:650}
+.resource .state{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+.resource.available{color:var(--accent);background:var(--tint);border-color:#d4a9b4}
+.resource.available .state{color:var(--accent)}
+.resource.available:hover{border-color:var(--accent);text-decoration:none}
+.research{background:var(--white);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:25px 27px}
+.research h3{font:700 clamp(1.25rem,2.5vw,1.8rem)/1.38 var(--serif);letter-spacing:-.025em}
+.research .summary{font-size:14px;color:var(--muted);margin-top:15px;max-width:840px}
+.research-details{margin:23px 0;display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--rule)}
+.research-details>div{display:grid;grid-template-columns:135px 1fr;gap:15px;padding:10px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.research-details dt{font-size:12px;font-weight:650;color:var(--accent)}
+.research-details dd{font-size:14px}
+.research .resources{max-width:unset}
+.schedule{margin-top:24px}
+.schedule-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px;flex-wrap:wrap}
+.schedule h3{font:700 21px/1.2 var(--serif)}
+.next{font-size:11px;color:var(--accent);font-weight:650}
+.milestones{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.milestone{display:grid;grid-template-columns:56px 1fr 117px;gap:12px;align-items:center;min-height:60px;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.milestone-id{font-weight:700;color:var(--accent);font-size:13px}
+.milestone-name{font-size:14px;font-weight:550}
+.milestone time,.milestone .date{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.milestone.upcoming{background:var(--tint);border-left:3px solid var(--accent);padding-left:11px}
+.milestone.upcoming time{color:var(--accent)}
+footer{max-width:1320px;margin:auto;padding:18px 42px 30px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+@media(max-width:1050px){.shell{padding:36px 28px;grid-template-columns:210px minmax(0,1fr);gap:30px}.sidebar{padding-right:20px}.header-inner,footer{padding-left:28px;padding-right:28px}.assignment{grid-template-columns:40px minmax(0,1fr) 105px;gap:9px}.resources{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.shell{display:block;padding:26px 20px}.sidebar{position:static;padding:0 0 24px;border-right:0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:58px 1fr;gap:6px 16px}.monogram{width:58px;height:58px;font-size:26px;margin:0}.sidebar h1{align-self:center;font-size:26px}.identity{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:4px 15px;margin-top:12px}.identity dd{margin:0}.nav{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;gap:10px 20px;margin-top:10px;padding-top:5px}.nav a span:last-child,.sidebar-note{display:none}.hero{padding-top:26px}.section{margin-top:30px}.header-inner,footer{padding-left:20px;padding-right:20px}.research{padding:20px}.resources{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:490px){.header-university{font-size:11px}.header-period{font-size:11px}.section-heading{display:block}.section-heading .meta{display:block;margin-top:4px}.assignment{grid-template-columns:37px 1fr;padding:16px 12px;gap:8px}.deadline{grid-column:2;text-align:left}.resources{grid-column:2;grid-template-columns:repeat(2,minmax(0,1fr))}.research-details>div{display:block}.research-details dd{margin-top:4px}.milestone{grid-template-columns:32px 1fr;gap:2px 9px;padding:10px 12px}.milestone time,.milestone .date{grid-column:2;text-align:left}.milestone.upcoming{padding-left:9px}.weights{gap:10px}.weight-item+.weight-item{padding-left:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-
-    <h1>Your Full Name</h1>
-
-    <p>Vietnamese-German University (VGU)</p>
-
-    <p><strong>Course:</strong> Your Course Name</p>
-
-    <h2>About Me</h2>
-
-    <p>
-        Welcome to my academic portfolio.
-        This website presents my individual assignments
-        and group project throughout the course.
-    </p>
-
-    <h2>Course Assignments</h2>
-
-    <div class="table-container">
-        <table>
-            <thead>
-                <tr>
-                    <th>Assignment</th>
-                    <th>Results</th>
-                    <th>PDF Report</th>
-                    <th>Code</th>
-                    <th>Video</th>
-                </tr>
-            </thead>
-
-            <tbody id="assignments"></tbody>
-        </table>
-    </div>
-
-    <script>
-        const assignments = [
-            {
-                name: "I1",
-                results: "",
-                pdf: "",
-                code: "",
-                video: ""
-            },
-            {
-                name: "I2",
-                results: "",
-                pdf: "",
-                code: "",
-                video: ""
-            },
-            {
-                name: "I3",
-                results: "",
-                pdf: "",
-                code: "",
-                video: ""
-            },
-            {
-                name: "I4",
-                results: "",
-                pdf: "",
-                code: "",
-                video: ""
-            },
-            {
-                name: "Group Project",
-                results: "",
-                pdf: "",
-                code: "",
-                video: ""
-            }
-        ];
-
-        function createLink(url, label) {
-            return url
-                ? `<a href="${url}" target="_blank"
-                    rel="noopener">${label}</a>`
-                : '<span class="pending">Pending</span>';
-        }
-
-        const table = document.getElementById("assignments");
-
-        assignments.forEach(item => {
-            table.innerHTML += `
-                <tr>
-                    <td><strong>${item.name}</strong></td>
-                    <td>${createLink(item.results, "Results")}</td>
-                    <td>${createLink(item.pdf, "PDF")}</td>
-                    <td>${createLink(item.code, "GitHub")}</td>
-                    <td>${createLink(item.video, "YouTube")}</td>
-                </tr>
-            `;
-        });
-    </script>
-
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner"><span class="header-university">Vietnamese-German University</span><span class="header-period">Course portfolio · 2026–2027</span></div>
+</header>
+<div class="shell">
+  <aside class="sidebar" aria-label="Student profile">
+    <div class="monogram" aria-hidden="true">TV</div>
+    <h1>Trần Anh<br>Trác Việt</h1>
+    <dl class="identity">
+      <dt>Student ID</dt><dd>21026048</dd>
+      <dt>University</dt><dd>Vietnamese-German University (VGU)</dd>
+    </dl>
+    <nav class="nav" aria-label="Page navigation">
+      <a href="#overview"><span>Overview</span><span aria-hidden="true">↗</span></a>
+      <a href="#assignments"><span>Individual assignments</span><span aria-hidden="true">↗</span></a>
+      <a href="#group-project"><span>Group research</span><span aria-hidden="true">↗</span></a>
+      <a href="#milestones"><span>Research milestones</span><span aria-hidden="true">↗</span></a>
+    </nav>
+    <p class="sidebar-note">All individual assignment deadlines are at 23:59 Vietnam time (UTC+7).</p>
+  </aside>
+  <main id="main">
+    <section class="hero" id="overview">
+      <p class="eyebrow">Coursework &amp; research</p>
+      <h2>Computer Vision &amp;<br>Perceptive AI</h2>
+      <p class="intro">Welcome to my academic portfolio. I am Trần Anh Trác Việt, a student at VGU. Here I present my individual assignments and group research, including experimental results, reports, reproducible code and video presentations.</p>
+      <div class="weights">
+        <div class="weight-item"><strong>20%</strong><span>Individual assignments</span></div>
+        <div class="weight-item"><strong>30%</strong><span>Group research project</span></div>
+      </div>
+    </section>
+    <section class="section" id="assignments" aria-labelledby="individual-heading">
+      <div class="section-heading"><h2 id="individual-heading">Individual assignments</h2><span class="meta">4 assignments · 20% total</span></div>
+      <div class="assignment-list">
+        <article class="assignment">
+          <span class="assignment-code">I1</span>
+          <div class="assignment-title"><h3>Image classification</h3><p class="weight">Weight: 4%</p></div>
+          <div class="deadline"><time datetime="2027-01-07T23:59:00+07:00">7 Jan 2027</time><span class="clock">23:59 ICT</span></div>
+          <div class="resources" data-assignment="I1"></div>
+        </article>
+        <article class="assignment">
+          <span class="assignment-code">I2</span>
+          <div class="assignment-title"><h3>Detection and segmentation</h3><p class="weight">Weight: 7%</p></div>
+          <div class="deadline"><time datetime="2027-01-28T23:59:00+07:00">28 Jan 2027</time><span class="clock">23:59 ICT</span></div>
+          <div class="resources" data-assignment="I2"></div>
+        </article>
+        <article class="assignment">
+          <span class="assignment-code">I3</span>
+          <div class="assignment-title"><h3>Human action recognition</h3><p class="weight">Weight: 6%</p></div>
+          <div class="deadline"><time datetime="2027-02-18T23:59:00+07:00">18 Feb 2027</time><span class="clock">23:59 ICT</span></div>
+          <div class="resources" data-assignment="I3"></div>
+        </article>
+        <article class="assignment">
+          <span class="assignment-code">I4</span>
+          <div class="assignment-title"><h3>Stereo vision and 3D reconstruction</h3><p class="weight">Weight: 3%</p></div>
+          <div class="deadline"><time datetime="2027-02-25T23:59:00+07:00">25 Feb 2027</time><span class="clock">23:59 ICT</span></div>
+          <div class="resources" data-assignment="I4"></div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="group-project" aria-labelledby="group-heading">
+      <div class="section-heading"><h2 id="group-heading">Group research project</h2><span class="meta">Weight: 30%</span></div>
+      <article class="research">
+        <h3>Real-Time CNN (Convolutional Neural Network) vs. Vision-Transformer Object Detection under Adverse Weather and Low-Light Conditions for Autonomous Driving</h3>
+        <p class="summary">A compute-matched, free-tier cloud GPU benchmark of modern NMS-free detectors in fog, rain, snow, sandstorms, and night scenes.</p>
+        <dl class="research-details">
+          <div><dt>Models</dt><dd>YOLOv10 · RT-DETR · RF-DETR (with DINOv2)</dd></div>
+          <div><dt>Datasets</dt><dd>BDD100K · DAWN · ExDark</dd></div>
+          <div><dt>Evaluation focus</dt><dd>ΔmAP · Pedestrian recall · FPS</dd></div>
+        </dl>
+        <div class="resources" data-assignment="GROUP"></div>
+      </article>
+      <section class="schedule" id="milestones" aria-labelledby="milestone-heading">
+        <div class="schedule-head"><h3 id="milestone-heading">Research milestones</h3><span class="next" id="next-milestone"></span></div>
+        <ol class="milestones">
+          <li class="milestone" data-end="2026-12-24" data-id="G1"><span class="milestone-id">G1</span><span class="milestone-name">Group and research proposal</span><time datetime="2026-12-24">24 Dec 2026</time></li>
+          <li class="milestone" data-end="2027-01-14" data-id="G2"><span class="milestone-id">G2</span><span class="milestone-name">Literature review and state-of-the-art analysis</span><time datetime="2027-01-14">14 Jan 2027</time></li>
+          <li class="milestone" data-end="2027-01-21" data-id="G3"><span class="milestone-id">G3</span><span class="milestone-name">Research questions and experimental design</span><time datetime="2027-01-21">21 Jan 2027</time></li>
+          <li class="milestone" data-end="2027-02-17" data-id="G4"><span class="milestone-id">G4</span><span class="milestone-name">Implementation and preliminary results</span><time datetime="2027-02-17">17 Feb 2027</time></li>
+          <li class="milestone" data-end="2027-03-02" data-id="G5"><span class="milestone-id">G5</span><span class="milestone-name">Final submission</span><time datetime="2027-03-02">2 Mar 2027</time></li>
+          <li class="milestone" data-end="2027-03-04" data-id="G6"><span class="milestone-id">G6</span><span class="milestone-name">Presentation and individual defence</span><span class="date">3–4 Mar 2027</span></li>
+        </ol>
+      </section>
+    </section>
+    <noscript><p>Enable JavaScript to view submission links.</p></noscript>
+  </main>
+</div>
+<footer><span>Trần Anh Trác Việt · 21026048</span><span>Computer Vision &amp; Perceptive AI · VGU</span></footer>
+<script>
+// Edit only these URLs when a submission becomes available.
+// Example: results: "I1/", pdf: "I1/report.pdf".
+const links = {
+    I1: { results: "", pdf: "", code: "", video: "" },
+    I2: { results: "", pdf: "", code: "", video: "" },
+    I3: { results: "", pdf: "", code: "", video: "" },
+    I4: { results: "", pdf: "", code: "", video: "" },
+    GROUP: { results: "", pdf: "", code: "", video: "" }
+};
+const resourceTypes = [["results","Results"],["pdf","PDF report"],["code","Code"],["video","Video"]];
+for(const container of document.querySelectorAll("[data-assignment]")){
+  const assignment=links[container.dataset.assignment];
+  for(const [key,title] of resourceTypes){
+    const url=assignment[key].trim();
+    const item=document.createElement(url?"a":"div");
+    item.className="resource"+(url?" available":"");
+    if(url){item.href=url;item.target="_blank";item.rel="noopener noreferrer";}
+    const label=document.createElement("span");label.className="label";label.textContent=title;
+    const state=document.createElement("span");state.className="state";state.textContent=url?"Open ↗":"Not yet available";
+    item.append(label,state);container.append(item);
+  }
+}
+// Highlight the next scheduled milestone, independently of its submission state.
+const now=new Date();
+const upcoming=[...document.querySelectorAll(".milestone")].find(item=>now<new Date(item.dataset.end+"T23:59:59+07:00"));
+if(upcoming){
+  upcoming.classList.add("upcoming");
+  document.getElementById("next-milestone").textContent="Upcoming: "+upcoming.dataset.id;
+}
+</script>
 </body>
 </html>
